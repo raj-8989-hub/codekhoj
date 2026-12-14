@@ -1,50 +1,50 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>CodeKhoj</title>
+<title>CodeKhoj - Rajnandini</title>
 <style>
-body {
-  font-family: Arial;
-  background:  #d8f3ff;
-  text-align: center;
-  padding: 40px;
-}
-.box {
-  background: white;
-  padding: 30px;
-  border-radius: 20px;
-  width: 350px;
-  margin: auto;
-  box-shadow: 0 0 20px pink;
-}
-h1 { color: #d63384; }
-input {
-  padding: 10px;
-  width: 80%;
-  border: 2px solid pink;
-  border-radius: 10px;
-}
-button {
-  padding: 10px 20px;
-  background: #d63384;
-  color: white;
-  border: none;
-  border-radius: 10px;
-  margin-top: 10px;
-  cursor: pointer;
-}
+body { font-family: Arial; text-align: center; background: #fff0f5; padding: 20px; }
+h1 { color: #ff1493; }
+input { padding: 12px; width: 70%; border-radius: 20px; border: 2px solid #ff69b4; font-size: 16px; }
+button { padding: 12px 25px; background: #ff1493; color: white; border: none; border-radius: 20px; font-size: 16px; }
+.card { background: white; padding: 15px; margin: 15px auto; width: 80%; border-radius: 15px; box-shadow: 0 0 10px pink; text-align: left; }
 </style>
 </head>
 <body>
 
-<div class="box">
-  <h1>Rajnandini 💖</h1>
-  <p>Apni bhasha me likho, DSA question pao</p>
-  <input type="text" placeholder="Jaise: array easy">
-  <br>
-  <button>Khojo</button>
-  <p><b>Result:</b> Two Sum<br>Level: Easy</p>
-</div>
+<h1>Rajnandini 💖</h1>
+<p>Apni bhasha me likho, DSA question pao</p>
+
+<input id="search" placeholder="Jaise: array, string, easy likho...">
+<br><br>
+<button onclick="khojo()">Khojo 🔍</button>
+
+<div id="result"></div>
+
+<script>
+let questions = [
+  {title: "Two Sum", topic: "array", level: "easy", hindi: "Do numbers ka sum target ke barabar hai"},
+  {title: "Reverse String", topic: "string", level: "easy", hindi: "String ko ulta karo"},
+  {title: "Palindrome Check", topic: "string", level: "easy", hindi: "Check karo string ulta-seedha same hai ya nahi"},
+  {title: "Maximum Element in Array", topic: "array", level: "easy", hindi: "Array me sabse bada number dhoondo"},
+  {title: "Valid Anagram", topic: "string", level: "medium", hindi: "Do strings ke letters same hai ya nahi"},
+  {title: "Best Time to Buy Stock", topic: "array", level: "medium", hindi: "Kab khareedo kab becho, max profit"}
+];
+
+function khojo() {
+  let word = document.getElementById("search").value.toLowerCase();
+  let box = document.getElementById("result");
+  box.innerHTML = "";
+  let found = questions.filter(q => q.topic.includes(word) || q.level.includes(word) || q.title.toLowerCase().includes(word));
+  if(found.length == 0){
+    box.innerHTML = "<p>Kuch nahi mila! 'array' ya 'string' likh ke try kar 💖</p>";
+    return;
+  }
+  found.forEach(q => {
+    box.innerHTML += `<div class="card"><b>${q.title}</b> - ${q.level}<br>${q.hindi}</div>`;
+  });
+}
+</script>
 
 </body>
 </html>
