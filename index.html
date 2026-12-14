@@ -1,85 +1,67 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>CodeKhoj - Rajnandini</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeKhoj - Learn Coding</title>
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: 'Segoe UI', Arial; background: linear-gradient(180deg, #ffe0f0, #fff5f8); min-height: 100vh; padding: 20px; text-align: center; }
-.top { background: white; padding: 25px 15px; border-radius: 25px; box-shadow: 0 5px 20px rgba(255,20,147,0.15); max-width: 600px; margin: 0 auto 20px; }
-h1 { color: #ff1493; font-size: 32px; }
-.top p { color: #888; margin-top: 8px; font-size: 14px; }
-.search-box { background: white; padding: 20px; border-radius: 25px; box-shadow: 0 5px 20px rgba(255,20,147,0.15); max-width: 600px; margin: 0 auto; }
-input { padding: 14px; width: 100%; border-radius: 30px; border: 2px solid #ffb6d9; font-size: 16px; outline: none; text-align: center; }
-input:focus { border-color: #ff1493; }
-button { margin-top: 15px; padding: 13px 40px; background: linear-gradient(90deg, #ff1493, #ff69b4); color: white; border: none; border-radius: 30px; font-size: 17px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 15px rgba(255,20,147,0.4); }
-button:active { transform: scale(0.95); }
-.tags { margin-top: 15px; }
-.tags span { background: #ffe0f0; color: #ff1493; padding: 6px 12px; border-radius: 20px; font-size: 12px; margin: 3px; display: inline-block; cursor: pointer; font-weight: bold; }
-#result { max-width: 600px; margin: 20px auto; }
-.card { background: white; padding: 18px; margin: 12px 0; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: left; cursor: pointer; border-left: 5px solid #ff69b4; }
-.card b { font-size: 17px; color: #333; }
-.badge { float: right; background: #e6ffe6; color: #2e9e2e; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: bold; }
-.badge.medium { background: #fff3cd; color: #b58900; }
-.card p { color: #666; font-size: 14px; margin-top: 5px; }
-.solution { background: #fff0f5; padding: 12px; margin-top: 12px; border-radius: 12px; display: none; font-size: 14px; line-height: 1.5; color: #444; }
-.click-hint { color: #ff1493 !important; font-size: 12px !important; font-weight: bold; }
-.footer { margin-top: 30px; color: #aaa; font-size: 12px; }
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#ffe4ec;color:#333;transition:0.3s}
+body.dark{background:#1a1a2e;color:#fff}
+header{background:#ff4d8d;color:white;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
+body.dark header{background:#0f0f1e}
+.logo{font-size:24px;font-weight:bold}
+.logo span{color:#ffd700}
+#darkBtn{background:white;border:none;padding:8px 14px;border-radius:20px;cursor:pointer;font-size:16px}
+body.dark #darkBtn{background:#ff4d8d;color:white}
+.hero{text-align:center;padding:40px 20px}
+.hero h1{font-size:32px;margin-bottom:10px}
+.hero h1 span{color:#ff4d8d}
+.hero p{color:#666;font-size:16px}
+body.dark .hero p{color:#ccc}
+.container{max-width:800px;margin:0 auto;padding:0 15px 40px}
+.card{background:white;border-radius:15px;padding:20px;margin-bottom:15px;box-shadow:0 4px 15px rgba(0,0,0,0.08)}
+body.dark .card{background:#16213e;color:white}
+.card h3{color:#ff4d8d;margin-bottom:8px}
+.badge{display:inline-block;background:#ffe4ec;color:#ff4d8d;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:bold;margin-bottom:10px}
+body.dark .badge{background:#ff4d8d;color:white}
+pre{background:#2d2d2d;color:#f8f8f2;padding:15px;border-radius:10px;overflow-x:auto;font-size:14px;margin:10px 0}
+.btn{background:#ff4d8d;color:white;border:none;padding:10px 20px;border-radius:25px;cursor:pointer;font-weight:bold;margin-top:10px}
+.btn:hover{background:#e63e7d}
+.answer{display:none;background:#e8f5e9;padding:15px;border-radius:10px;margin-top:10px;color:#2e7d32}
+body.dark .answer{background:#1e3a2a;color:#a5d6a7}
+footer{text-align:center;padding:20px;color:#999}
 </style>
 </head>
 <body>
-<div class="top">
-<h1>CodeKhoj 💖</h1>
-<p>Made with ❤️ by Rajnandini</p>
-<p>Apni bhasha me likho, DSA question pao!</p>
+<header><div class="logo">Code<span>Khoj</span> 💖</div><button id="darkBtn" onclick="toggleDark()">🌙 Dark</button></header>
+<div class="hero"><h1>Learn Coding <span>Easy Way</span></h1><p>Day 1 se Day 100 tak - Hindi + English me!</p></div>
+<div class="container">
+<div class="card"><span class="badge">DAY 1 - STRING</span><h3>1. Reverse a String</h3><p>Ek string ko ulta karo.</p><pre>let s = "hello";
+console.log(s.split("").reverse().join(""));
+// Output: "olleh"</pre><button class="btn" onclick="showAns(this)">Show Answer</button><div class="answer"><b>Logic:</b> split -> reverse -> join. Pehle todho, fir ulta karo, fir jod do!</div></div>
+<div class="card"><span class="badge">DAY 1 - STRING</span><h3>2. Palindrome Check</h3><p>Check karo string aage-piche se same hai ya nahi.</p><pre>let s = "madam";
+let rev = s.split("").reverse().join("");
+console.log(s === rev); // true</pre><button class="btn" onclick="showAns(this)">Show Answer</button><div class="answer"><b>Logic:</b> Ulta karke original se compare karo. Same hai to Palindrome!</div></div>
+<div class="card"><span class="badge">DAY 2 - STRING</span><h3>3. Count Vowels</h3><p>String me kitne vowels hai?</p><pre>let s = "codekhoj";
+let count = s.match(/[aeiou]/gi).length;
+console.log(count); // 3</pre><button class="btn" onclick="showAns(this)">Show Answer</button><div class="answer"><b>Logic:</b> match() se saare vowels dhoondho aur length gin lo.</div></div>
+<div class="card"><span class="badge">DAY 2 - STRING</span><h3>4. First Non-Repeating Character</h3><p>Pehla character jo repeat na ho.</p><pre>function firstUnique(s){
+ for(let c of s){ if(s.indexOf(c)===s.lastIndexOf(c)) return c; }
+}
+console.log(firstUnique("aabbcde")); // d</pre><button class="btn" onclick="showAns(this)">Show Answer</button><div class="answer"><b>Logic:</b> indexOf == lastIndexOf matlab wo ek hi baar aaya hai!</div></div>
+<div class="card"><span class="badge">DAY 3 - STRING</span><h3>5. Anagram Check</h3><p>Do strings ek dusre ke anagram hai ya nahi?</p><pre>function isAnagram(a,b){
+ return a.split("").sort().join("")===b.split("").sort().join("");
+}
+console.log(isAnagram("listen","silent")); // true</pre><button class="btn" onclick="showAns(this)">Show Answer</button><div class="answer"><b>Logic:</b> Dono ko sort karo, agar same ho gaye to Anagram!</div></div>
+<div class="card"><span class="badge">DAY 3 - STRING</span><h3>6. Remove Duplicates</h3><p>String se duplicate characters hatao.</p><pre>let s = "aabbcc";
+let unique = [...new Set(s)].join("");
+console.log(unique); // "abc"</pre><button class="btn" onclick="showAns(this)">Show Answer</button><div class="answer"><b>Logic:</b> Set me duplicate rehta hi nahi! Set banao aur wapas join kar do.</div></div>
 </div>
-<div class="search-box">
-<input id="search" placeholder="Jaise: array, string, easy likho...">
-<br>
-<button onclick="khojo()">Khojo 🔍</button>
-<div class="tags">
-<span onclick="quick('array')">Array</span>
-<span onclick="quick('string')">String</span>
-<span onclick="quick('easy')">Easy</span>
-<span onclick="quick('medium')">Medium</span>
-</div>
-</div>
-<div id="result"></div>
-<p class="footer">Day 1, 2, 3 Complete • CodeKhoj by Rajnandini</p>
+<footer>Made with 💖 by Rajnandini | CodeKhoj</footer>
 <script>
-let questions = [
-  {title: "Two Sum", topic: "array", level: "easy", hindi: "Do numbers ka sum target ke barabar hai", solution: "Ek number ko pakdo, dusra = target - pehla. Agar dusra pehle dekha hai to answer mil gaya! HashMap use karo."},
-  {title: "Reverse String", topic: "string", level: "easy", hindi: "String ko ulta karo", solution: "Do pointer lo - ek start se, ek end se. Dono ko swap karte jao jab tak mil na jaye."},
-  {title: "Palindrome Check", topic: "string", level: "easy", hindi: "Check karo string ulta-seedha same hai ya nahi", solution: "Start aur end se compare karo. Har baar same ho to Palindrome hai."},
-  {title: "Maximum Element in Array", topic: "array", level: "easy", hindi: "Array me sabse bada number dhoondo", solution: "Pehle number ko max maan lo, fir baaki sab se compare karo."},
-  {title: "Valid Anagram", topic: "string", level: "medium", hindi: "Do strings ke letters same hai ya nahi", solution: "Dono strings ko sort kar do. Sort ke baad same dikhe to Anagram hai."},
-  {title: "Best Time to Buy Stock", topic: "array", level: "medium", hindi: "Kab khareedo kab becho, max profit", solution: "Sabse sasta din dhoondo, fir uske baad sabse mehenga din. Difference hi profit hai."},
-  {title: "Contains Duplicate", topic: "array", level: "easy", hindi: "Array me koi number repeat ho raha hai?", solution: "Sab numbers ko ek set me dalo. Agar pehle se hai to duplicate hai."},
-  {title: "Move Zeroes", topic: "array", level: "easy", hindi: "Saare zero ko end me bhej do", solution: "Non-zero numbers ko aage le aao, baaki jagah zero bhar do."},
-  {title: "Missing Number", topic: "array", level: "easy", hindi: "0 se n tak me kaunsa number gayab hai", solution: "0 se n tak ka total sum nikalo, fir array ka sum minus kar do. Jo bachega wahi missing hai."},
-  {title: "Single Number", topic: "array", level: "easy", hindi: "Jo number ek hi baar aaya hai use dhoondo", solution: "Sab numbers ka XOR kar do. Jo bachega wahi single number hai."},
-  {title: "Valid Parentheses", topic: "string", level: "easy", hindi: "Brackets sahi order me band ho rahe hai?", solution: "Stack use karo. Opening bracket aaye to daal do, closing aaye to top se check karo."},
-  {title: "Longest Common Prefix", topic: "string", level: "easy", hindi: "Sab words me common shuruat kya hai", solution: "Pehle word ko prefix maan lo, fir baaki words se compare karke chhota karte jao."},
-  {title: "Length of Last Word", topic: "string", level: "easy", hindi: "Aakhri word kitna lamba hai", solution: "Peeche se aao, space skip karo, fir letters gino jab tak space na aaye."},
-  {title: "Majority Element", topic: "array", level: "medium", hindi: "Jo number sabse zyada baar aaya hai", solution: "Ek candidate rakho aur count karo. Count 0 ho to naya candidate le lo. Ye Boyer-Moore hai."},
-  {title: "Rotate Array", topic: "array", level: "medium", hindi: "Array ko k steps se ghumao", solution: "Pura array reverse karo, fir pehle k part reverse karo, fir baaki reverse karo. Ho gaya!"}
-];
-function quick(word){ document.getElementById("search").value = word; khojo(); }
-function khojo() {
-  let word = document.getElementById("search").value.toLowerCase();
-  let box = document.getElementById("result");
-  box.innerHTML = "";
-  let found = questions.filter(q => q.topic.includes(word) || q.level.includes(word) || q.title.toLowerCase().includes(word));
-  if(found.length == 0){ box.innerHTML = "<p>Kuch nahi mila! 'array' ya 'string' likh ke try kar 💖</p>"; return; }
-  found.forEach((q, index) => {
-    let badgeClass = q.level == "medium" ? "badge medium" : "badge";
-    box.innerHTML += `<div class="card" onclick="showSol(${index})"><span class="${badgeClass}">${q.level.toUpperCase()}</span><b>${q.title}</b><p>${q.hindi}</p><div class="solution" id="sol-${index}"><b>💡 Solution:</b><br>${q.solution}</div><p class="click-hint">Click karo solution dekhne ke liye 👆</p></div>`;
-  });
-}
-function showSol(index) {
-  let el = document.getElementById("sol-" + index);
-  if(el.style.display == "block") el.style.display = "none";
-  else el.style.display = "block";
-}
+function showAns(btn){ let ans = btn.nextElementSibling; if(ans.style.display==="block"){ ans.style.display="none"; btn.textContent="Show Answer"; } else { ans.style.display="block"; btn.textContent="Hide Answer"; } }
+function toggleDark(){ document.body.classList.toggle("dark"); let b=document.getElementById("darkBtn"); if(document.body.classList.contains("dark")){ b.textContent="☀️ Light"; } else { b.textContent="🌙 Dark"; } }
 </script>
 </body>
 </html>
